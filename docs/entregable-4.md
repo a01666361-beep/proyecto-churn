@@ -96,7 +96,7 @@ La matriz de binarios usa el código de cierre `40bf596` y su corrida verde [#50
 | Entregable | Criterio | Resultado y evidencia |
 |---|---|---|
 | B1 | Objetivo, línea base, meta, contrato y registro | [Negocio](../negocio.md), [contrato del prompt](../contrato-prompt.md), wireframe de la sección 3 y [registro B1](../prompts/B1.md). El [commit original](https://github.com/a01666361-beep/proyecto-churn/commit/b0e6e5946216) acredita la existencia del registro antes del corte. La ruta se corrigió el 2 de diciembre. |
-| B1 | **1. La URL muestra el dataset asignado en ventana privada** | **No acreditado en sesión sin autenticar.** La [URL del tablero](https://proyecto-churn-kble5abrozjksmebbubndb.streamlit.app/) abrió y mostró el inicio de sesión por rol. Se requiere acceso autorizado para observar el dataset publicado y evidencia del SHA servido para vincularlo con el cierre. |
+| B1 | **1. La URL muestra el dataset asignado en ventana privada** | **Dataset publicado verificado el 2 de diciembre en una sesión de navegador independiente.** La [URL del tablero](https://proyecto-churn-kble5abrozjksmebbubndb.streamlit.app/) abrió sin sesión previa. Tras ingresar con el rol Equipo, el resumen mostró 50,000 clientes y cifras que coinciden con el corte del repositorio. Véase la captura debajo de la tabla. |
 | B2 | **2. Tipos numéricos correctos** | **Verificado en código y CI.** El [contrato de datos](../contrato-datos.md) y la [prueba del CSV oficial](../tests/test_contrato_datos.py) comprueban que las columnas numéricas se procesan con tipo numérico. |
 | B2 | **3. Tabla con procedencia, orden y sin índice** | **Verificado en el código de cierre.** La [lista de campaña de Luis](../paginas/luis.py) declara `column_order`, `hide_index=True` y la [procedencia por columna](../src/tablas_datos.py). El desplegable anota el origen y las transformaciones. |
 | B2 | Contrato y detección de datos inválidos | [Workflow de validación](../.github/workflows/validacion-datos.yml), [fallo controlado del PR #2](https://github.com/a01666361-beep/proyecto-churn/actions/runs/43277557193) y [registro B2](../prompts/B2.md). |
@@ -105,9 +105,13 @@ La matriz de binarios usa el código de cierre `40bf596` y su corrida verde [#50
 | B3 | **6. Selección vacía declarada y detenida** | **Verificado en código y CI.** [Andrea](../paginas/andrea.py) avisa y llama a `st.stop()`. La [prueba automatizada](../tests/test_estado_vacio.py) cubre siete pantallas. |
 | B3 | Roles, filtros y jerarquía | [Entregable 3](entregable-3.md), [matriz de acceso](../acceso.md) y [registro B3](../prompts/B3.md). |
 | B4 | Métricas, design thinking y análisis SDLC | Secciones 1 a 4, [investigación](../investigacion/metricas.md) y [registro B4](../prompts/B4.md). La medición de uso y la evolución posterior al corte requieren evidencia adicional. |
-| B4 | Seis binarios simultáneos y cuatro entregables al 30 de noviembre | **No acreditado.** Cinco criterios comprobados en el repositorio de cierre, acceso al dataset y SHA de la publicación pendientes. La ficha B4 fue integrada después del corte. |
+| B4 | Seis binarios simultáneos y cuatro entregables al 30 de noviembre | **No acreditado al cierre.** Los binarios 2 a 6 se comprobaron en el código de cierre. El acceso al dataset publicado se verificó el 2 de diciembre, al igual que la integración de esta ficha. Falta el SHA servido por Streamlit el 30 de noviembre. |
 | B4 | Documentación viva | Flujo de generación preparado, pendiente de activación y verificación en Pages. |
 | B4 | Presentación y defensa | La retroalimentación del profesor acredita 3 de 3 puntos. |
+
+**Comprobación posterior del tablero publicado, 2 de diciembre de 2026.** La sesión de Equipo mostró 50,000 clientes, 14,450 abandonos, 35,550 activos y 2,401 activos en perfil de riesgo. En la vista de Luis, el contrato de datos reportó 28 de 28 columnas correctas. En la vista de Andrea aparecieron las preguntas de las gráficas inspeccionadas. El botón de código fuente abrió [`app.py` en `main`](https://github.com/a01666361-beep/proyecto-churn/blob/main/app.py); para identificar un despliegue concreto hace falta su SHA inmutable.
+
+![Resumen del tablero publicado en una sesión de demostración, con cifras agregadas y contrato de datos](evidencias/04-resumen-publicado-2026-12-02.jpg)
 
 ## 6. Sitio de documentación y mantenimiento
 
