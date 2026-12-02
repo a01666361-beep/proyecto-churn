@@ -32,7 +32,20 @@ Evidencia del cálculo en [objetivo de negocio](../negocio.md), [indicadores](..
 
 Las siete rojas de `main`, de la [#19](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44193881525) a la [#25](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44197003942), emparejan con la [#26](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44197156741). La primera roja y la recuperación están separadas por **21 min 46 s**. Ese intervalo describe una racha de CI. El último verde del corte fue la [#50](https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998), el 25 de noviembre a las 20:37:55 en Ciudad de México (26 de noviembre a las 02:37:55 UTC), con 59 pruebas. El 30 de noviembre carece de corridas.
 
-La consulta de [GitHub Deployments](https://api.github.com/repos/a01666361-beep/proyecto-churn/deployments) devolvió cero registros antes de esta corrección. El workflow de la ventana valida datos, contraste y pruebas. Para medir cuándo llegó cada cambio a la URL de Streamlit hacen falta registros que vinculen el SHA y la hora de despliegue, más el historial de incidentes para medir impacto y restauración en producción.
+La consulta de [GitHub Deployments](https://api.github.com/repos/a01666361-beep/proyecto-churn/deployments) devolvió cero registros antes de esta corrección. El workflow de la ventana valida datos, contraste y pruebas. Para medir cuándo llegó cada cambio a la URL de Streamlit hacen falta registros que vinculen el SHA y la hora de despliegue. Para medir impacto y restauración en producción hace falta también el historial de incidentes.
+
+### Registro de Streamlit consultado después del cierre
+
+La descarga de **Manage app → Download log** del 2 de diciembre registró el arranque de `main/app.py` a las 23:12:58 UTC y cuatro actualizaciones completadas. La única fecha del archivo fue el 2 de diciembre de 2026. La correspondencia de la tabla se basa en la proximidad entre los eventos de Streamlit y la creación de las corridas de GitHub Actions. El log de Streamlit no incluyó los SHA.
+
+| Inicio de actualización (UTC) | Streamlit confirmó actualización (UTC) | Corrida cercana de GitHub Actions |
+|---|---|---|
+| 23:14:23 | 23:14:25 | [`9ad8ea4`](https://github.com/a01666361-beep/proyecto-churn/actions/runs/46992736182), 23:14:24 UTC |
+| 23:20:13 | 23:20:15 | [`e2c5c03`](https://github.com/a01666361-beep/proyecto-churn/actions/runs/46993660721), 23:20:15 UTC |
+| 23:22:43 | 23:22:45 | [`2aa05b6`](https://github.com/a01666361-beep/proyecto-churn/actions/runs/46994053927), 23:22:45 UTC |
+| 23:39:01 | 23:39:03 | [`19f9223`](https://github.com/a01666361-beep/proyecto-churn/actions/runs/46996530172), 23:39:02 UTC |
+
+Fuente de Streamlit · registro del tablero publicado descargado el 2 de diciembre a las 23:54 UTC. Las cuatro actualizaciones son posteriores al corte y quedan fuera del censo del 12 al 30 de noviembre. El archivo consultado carece de observaciones para acreditar la versión servida el día del cierre.
 
 ## 3. Design thinking: comparación del mockup con el producto construido
 
@@ -105,7 +118,7 @@ La matriz de binarios usa el código de cierre `40bf596` y su corrida verde [#50
 | B3 | **6. Selección vacía declarada y detenida** | **Verificado en código y CI.** [Andrea](../paginas/andrea.py) avisa y llama a `st.stop()`. La [prueba automatizada](../tests/test_estado_vacio.py) cubre siete pantallas. |
 | B3 | Roles, filtros y jerarquía | [Entregable 3](entregable-3.md), [matriz de acceso](../acceso.md) y [registro B3](../prompts/B3.md). |
 | B4 | Métricas, design thinking y análisis SDLC | Secciones 1 a 4, [investigación](../investigacion/metricas.md) y [registro B4](../prompts/B4.md). La medición de uso y la evolución posterior al corte requieren evidencia adicional. |
-| B4 | Seis binarios simultáneos y cuatro entregables al 30 de noviembre | **No acreditado al cierre.** Los binarios 2 a 6 se comprobaron en el código de cierre. El acceso al dataset publicado se verificó el 2 de diciembre, al igual que la integración de esta ficha. Falta el SHA servido por Streamlit el 30 de noviembre. |
+| B4 | Seis binarios simultáneos y cuatro entregables al 30 de noviembre | **No acreditado al cierre.** Los binarios 2 a 6 se comprobaron en el código de cierre. El acceso al dataset publicado se verificó el 2 de diciembre, al igual que la integración de esta ficha. El registro descargado de Streamlit solo cubre el 2 de diciembre; falta el SHA servido al cierre. |
 | B4 | Documentación viva | Flujo de generación preparado, pendiente de activación y verificación en Pages. |
 | B4 | Presentación y defensa | La retroalimentación del profesor acredita 3 de 3 puntos. |
 
