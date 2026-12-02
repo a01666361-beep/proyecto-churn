@@ -1,4 +1,5 @@
-Sitio de documentación · Pendiente de publicación en GitHub Pages.
+https://a01666361-beep.github.io/proyecto-churn/ · URL prevista. El sitio seguía pendiente de activación el 2 de diciembre de 2026.
+
 Corrida verde más reciente antes del corte · https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998
 
 # Entregable 4 · Sostenible y medible
@@ -112,4 +113,4 @@ La matriz de binarios usa el código de cierre `40bf596` y su corrida verde [#50
 
 La [portada](index.md) reúne la guía técnica, el contrato de datos, los entregables y sus fuentes. GitHub Actions genera el sitio desde Markdown versionado después de una validación exitosa en `main`. Las capturas agregadas y el censo de CI integran la documentación. Los listados de clientes y secretos quedan fuera de los archivos publicados.
 
-La URL prevista es `https://a01666361-beep.github.io/proyecto-churn/`. Al cierre de esta auditoría la cuenta disponible puede subir commits y carece de permisos para habilitar Pages. Una cuenta con permisos de administrador o mantenimiento debe seleccionar **GitHub Actions** en [Settings → Pages](https://github.com/a01666361-beep/proyecto-churn/settings/pages). Luego puede volver a ejecutar la validación en `main` o relanzar el flujo de documentación para el commit vigente.
+El [flujo de documentación](../.github/workflows/documentacion.yml) guarda una vista previa como artefacto de Actions en cada generación. El 2 de diciembre la cuenta disponible podía subir commits y carecía de permisos para habilitar Pages. La activación requiere seleccionar **GitHub Actions** en [Settings → Pages](https://github.com/a01666361-beep/proyecto-churn/settings/pages) con permisos de administrador o mantenimiento. Una vez activado, se puede volver a ejecutar la validación en `main` o relanzar el flujo de documentación para el commit vigente.
