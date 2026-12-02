@@ -24,12 +24,20 @@ Dashboard en Streamlit con un **resumen general**, **tres pantallas (una por use
 | Retroalimentación posterior: quitar el total de clientes; con uno o dos indicadores basta | Se quitó la tarjeta de clientes. Quedan 2 KPI: tasa de abandono y activos en perfil de riesgo | `paginas/andrea.py`, `src/seccion_kpis.py` |
 | Retroalimentación posterior: agregar un resumen general al inicio y recomendaciones finales | Pantalla 00 (situación, hallazgos y guía de uso) y pantalla 04 (acciones priorizadas con su dato de respaldo y cómo medirlas). Ambas se recalculan con los filtros | `paginas/resumen.py`, `paginas/recomendaciones.py`, `src/resumen.py` |
 
+## Entregable 4 · Recuperación documental parcial (2 de diciembre de 2026)
+
+- [Design thinking y análisis del SDLC](docs/entregable-4.md).
+- [Investigación de métricas](investigacion/metricas.md) y [registro B4](prompts/B4.md).
+- [Registro B1 recuperado](prompts/B1.md), [objetivo de negocio](negocio.md), [fichas por gráfica](graficas.md) y [matriz de acceso](acceso.md).
+
+Integración documental posterior al cierre. No equivale a acreditar mediciones, binarios ni la publicación del sitio.
+
 ## Documentos del entregable
 
 - **Parte 1 — Investigación:** [`investigacion/claude.md`](investigacion/claude.md), resumen del ciclo de Anthropic y tres cambios propuestos.
 - **Parte 2 — Validación:** [`contrato-datos.md`](contrato-datos.md), [`prompts/B2.md`](prompts/B2.md), pruebas en `tests/` y [workflow de GitHub Actions](.github/workflows/validacion-datos.yml).
 - **Parte 3 — Propuestas individuales:** [carpeta `ideas/`](ideas/) con un Markdown por integrante.
-- **Bloque anterior:** [`contrato-prompt.md`](contrato-prompt.md) y [`prompts/contrato-prompts.md`](prompts/contrato-prompts.md).
+- **Bloque anterior:** [`contrato-prompt.md`](contrato-prompt.md) y [`prompts/B1.md`](prompts/B1.md).
 - **Entregable 3 — Del tablero al producto:** [`docs/entregable-3.md`](docs/entregable-3.md) (gráficas con pregunta, contraste verificado en CI, jerarquía, estado vacío, controles y matriz de acceso por rol), [`prompts/B3.md`](prompts/B3.md) e [`investigacion/entregable-3.md`](investigacion/entregable-3.md).
 
 ## Observaciones de la sesión del 12 de noviembre
