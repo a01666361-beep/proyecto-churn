@@ -24,13 +24,13 @@ Dashboard en Streamlit con un **resumen general**, **tres pantallas (una por use
 | Retroalimentación posterior: quitar el total de clientes; con uno o dos indicadores basta | Se quitó la tarjeta de clientes. Quedan 2 KPI: tasa de abandono y activos en perfil de riesgo | `paginas/andrea.py`, `src/seccion_kpis.py` |
 | Retroalimentación posterior: agregar un resumen general al inicio y recomendaciones finales | Pantalla 00 (situación, hallazgos y guía de uso) y pantalla 04 (acciones priorizadas con su dato de respaldo y cómo medirlas). Ambas se recalculan con los filtros | `paginas/resumen.py`, `paginas/recomendaciones.py`, `src/resumen.py` |
 
-## Entregable 4 · Recuperación documental parcial (2 de diciembre de 2026)
+## Entregable 4 · Recuperación documental (2 de diciembre de 2026)
 
-- [Design thinking y análisis del SDLC](docs/entregable-4.md).
+- [Ficha de recuperación, métricas de CI y evidencia de los binarios](docs/entregable-4.md).
 - [Investigación de métricas](investigacion/metricas.md) y [registro B4](prompts/B4.md).
 - [Registro B1 recuperado](prompts/B1.md), [objetivo de negocio](negocio.md), [fichas por gráfica](graficas.md) y [matriz de acceso](acceso.md).
 
-Integración documental posterior al cierre. No equivale a acreditar mediciones, binarios ni la publicación del sitio.
+Integración documental posterior al cierre. Consulta la [portada de la documentación](docs/index.md). La publicación en GitHub Pages está pendiente de activación.
 
 ## Documentos del entregable
 

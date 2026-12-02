@@ -1,6 +1,37 @@
-# Entregable 4 · Sostenible y medible — integración parcial
+Sitio de documentación · Pendiente de publicación en GitHub Pages.
+Corrida verde más reciente antes del corte · https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998
 
-Equipo 5 · CartPulse Analytics. Recuperación documental del 2 de diciembre de 2026 a partir del SHA de cierre `40bf596`. Esta integración incluye únicamente las secciones documentales respaldadas; no es una entrega completa ni se realizó antes del plazo.
+# Entregable 4 · Sostenible y medible
+
+Equipo 5 · CartPulse Analytics. Corrección del 2 de diciembre de 2026. El corte académico fue el 30 de noviembre de 2026, hora de Ciudad de México. El repositorio al cierre correspondía a [`40bf596`](https://github.com/a01666361-beep/proyecto-churn/commit/40bf5961cab51dda42abf72998e66e0319b56b06). La recuperación documental y las verificaciones del 2 de diciembre son posteriores al cierre.
+
+## 1. Métricas del producto contra su línea base
+
+El tablero ayuda a priorizar clientes activos y países para una campaña de retención. El indicador aplica la regla de carrito abandonado superior a 71.25% y al menos seis llamadas a servicio a los clientes activos. El recálculo con el CSV del cierre, sin filtros, dio los siguientes valores. El CSV es un corte estático de 50,000 clientes y carece de una segunda observación comparable.
+
+| Indicador | Línea base B1 | Recálculo del corte | Meta e implicación |
+|---|---:|---:|---|
+| Activos en perfil de riesgo | 2,401 de 35,550 (6.7539%) | 2,401 de 35,550 (6.7539%) | B1 fijó < 5.0% y el 12 de noviembre se ajustó a < 4.5%. La observación queda 2.2539 puntos porcentuales por encima del umbral vigente. |
+| Abandono histórico | 14,450 de 50,000 (28.9%) | 14,450 de 50,000 (28.9%) | Referencia del mismo CSV para interpretar segmentos. |
+
+Evidencia del cálculo en [objetivo de negocio](../negocio.md), [indicadores](../src/indicadores.py) y [cambio de meta](https://github.com/a01666361-beep/proyecto-churn/commit/0e05879dfa42). Para medir la evolución del riesgo hace falta un corte posterior comparable, con la misma regla y el mismo denominador. Para atribuir un cambio a la campaña se necesitan fechas, clientes elegibles asignados a campaña y a comparación, y sus resultados observados.
+
+**Medición con personas pendiente.** Una persona autorizada de retención puede resolver el mismo caso con el insumo habitual y con CartPulse, usando el mismo corte de datos. La tarea es elegir un país y un segmento para retención y justificar la decisión con la regla de riesgo, el filtro, el numerador y el denominador. Se registra versión, fecha, segundos hasta la decisión, éxito según esos criterios, errores de interpretación y, si se recoge, satisfacción de 1 a 5. Un solo ejercicio se reporta como `n = 1`, con su fecha y condiciones. Los archivos históricos muestran un cambio de tres a dos KPI principales y de una pantalla a tres vistas por perfil, que describe la estructura del producto.
+
+## 2. Las cuatro métricas del pipeline
+
+**Ventana** · Del 12 al 30 de noviembre de 2026, ambos inclusive, 19 días en hora de Ciudad de México. Censo de [GitHub Actions](https://github.com/a01666361-beep/proyecto-churn/actions/workflows/validacion-datos.yml). La población principal son los 38 pushes a `main` evaluados por Validación del contrato de datos. La columna de todos los eventos incluye también pull requests y una ejecución manual. Las 50 corridas terminaron en el primer intento, con un job por corrida. [CSV con SHA, timestamps y enlaces a cada corrida](evidencias/censo-actions-2026-11.csv).
+
+| Métrica de la rúbrica | Pushes de `main` | Todos los eventos | Lectura operativa |
+|---|---:|---:|---|
+| Frecuencia de despliegue, aproximada por verdes de CI | 31 en 19 días (11.42 por semana) | 42 en 19 días (15.47 por semana) | Número de validaciones exitosas de cambios. |
+| Tiempo del commit al despliegue, aproximado por fin del job verde | Mediana de 1 min 03 s (31) | Mediana de 1 min 04.5 s (42) | Tiempo hasta la confirmación de CI, medido desde la fecha del commit. |
+| Tasa de fallo del cambio, medida en CI | 7 de 38 (18.42%) | 8 de 50 (16.00%) | Proporción de corridas fallidas. El total incluye el [fallo controlado del PR #2](https://github.com/a01666361-beep/proyecto-churn/actions/runs/43277557193). |
+| Tiempo de restauración, medido en CI | Mediana de 19 min 25 s (7) | Mediana de 15 min 54.5 s (8) | Se empareja el final de cada corrida roja con el final de la siguiente verde de la población. |
+
+Las siete rojas de `main`, de la [#19](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44193881525) a la [#25](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44197003942), emparejan con la [#26](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44197156741). La primera roja y la recuperación están separadas por **21 min 46 s**. Ese intervalo describe una racha de CI. El último verde del corte fue la [#50](https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998), el 25 de noviembre a las 20:37:55 en Ciudad de México (26 de noviembre a las 02:37:55 UTC), con 59 pruebas. El 30 de noviembre carece de corridas.
+
+La consulta de [GitHub Deployments](https://api.github.com/repos/a01666361-beep/proyecto-churn/deployments) devolvió cero registros antes de esta corrección. El workflow de la ventana valida datos, contraste y pruebas. Para medir cuándo llegó cada cambio a la URL de Streamlit hacen falta registros que vinculen el SHA y la hora de despliegue, más el historial de incidentes para medir impacto y restauración en producción.
 
 ## 3. Design thinking: comparación del mockup con el producto construido
 
@@ -56,3 +87,29 @@ Se analizaron los registros originales B1, B2 y B3, y se documenta la recuperaci
 B1 concentra diseño e implementación; B2 traslada controles a Test; B3 incorpora verificación y despliegue. El registro del cierre original no acredita Maintain: B4 se está elaborando posteriormente. La IA propuso una regla de riesgo que el equipo descartó en favor del árbol de decisión; también propuso explicaciones por hover que se sustituyeron. Esto muestra que delegar la implementación no equivale a delegar la decisión de negocio. Los registros contienen vacíos (B1 #4 y #6 reconstruidos, #8 ajuste no documentado), que se conservan.
 
 Fuentes: [B1 histórico](https://github.com/a01666361-beep/proyecto-churn/blob/40bf5961cab51dda42abf72998e66e0319b56b06/prompts/contrato-prompts.md), [B2](https://github.com/a01666361-beep/proyecto-churn/blob/40bf5961cab51dda42abf72998e66e0319b56b06/prompts/B2.md), [B3](https://github.com/a01666361-beep/proyecto-churn/blob/40bf5961cab51dda42abf72998e66e0319b56b06/prompts/B3.md), `prompts/B4.md` (recuperación).
+
+## 5. Guía para calificar los cuatro entregables
+
+La matriz de binarios usa el código de cierre `40bf596` y su corrida verde [#50](https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998). Las auditorías retrospectivas del código y del acceso se realizaron el 2 de diciembre.
+
+| Entregable | Criterio | Resultado y evidencia |
+|---|---|---|
+| B1 | Objetivo, línea base, meta, contrato y registro | [Negocio](../negocio.md), [contrato del prompt](../contrato-prompt.md), wireframe de la sección 3 y [registro B1](../prompts/B1.md). El [commit original](https://github.com/a01666361-beep/proyecto-churn/commit/b0e6e5946216) acredita la existencia del registro antes del corte. La ruta se corrigió el 2 de diciembre. |
+| B1 | **1. La URL muestra el dataset asignado en ventana privada** | **No acreditado en sesión sin autenticar.** La [URL del tablero](https://proyecto-churn-kble5abrozjksmebbubndb.streamlit.app/) abrió y mostró el inicio de sesión por rol. Se requiere acceso autorizado para observar el dataset publicado y evidencia del SHA servido para vincularlo con el cierre. |
+| B2 | **2. Tipos numéricos correctos** | **Verificado en código y CI.** El [contrato de datos](../contrato-datos.md) y la [prueba del CSV oficial](../tests/test_contrato_datos.py) comprueban que las columnas numéricas se procesan con tipo numérico. |
+| B2 | **3. Tabla con procedencia, orden y sin índice** | **Verificado en el código de cierre.** La [lista de campaña de Luis](../paginas/luis.py) declara `column_order`, `hide_index=True` y la [procedencia por columna](../src/tablas_datos.py). El desplegable anota el origen y las transformaciones. |
+| B2 | Contrato y detección de datos inválidos | [Workflow de validación](../.github/workflows/validacion-datos.yml), [fallo controlado del PR #2](https://github.com/a01666361-beep/proyecto-churn/actions/runs/43277557193) y [registro B2](../prompts/B2.md). |
+| B3 | **4. Pregunta escrita en cada gráfica** | **Verificado en código y CI.** La [ficha de gráficas](../graficas.md) lleva al inventario de 25 preguntas y a la [prueba](../tests/test_preguntas_graficas.py) de las preguntas de las vistas. |
+| B3 | **5. Contraste WCAG 2.2 AA comprobado por el pipeline** | **Verificado para la paleta revisada.** Los 38 pares evaluados alcanzaron su umbral. Los mínimos observados fueron 4.73:1 en texto normal, 3.12:1 en texto grande y 3.11:1 en elementos no textuales. [Cálculo de contraste](../src/contraste.py), [pruebas](../tests/test_contraste.py) y paso de contraste aprobado en la corrida #50. |
+| B3 | **6. Selección vacía declarada y detenida** | **Verificado en código y CI.** [Andrea](../paginas/andrea.py) avisa y llama a `st.stop()`. La [prueba automatizada](../tests/test_estado_vacio.py) cubre siete pantallas. |
+| B3 | Roles, filtros y jerarquía | [Entregable 3](entregable-3.md), [matriz de acceso](../acceso.md) y [registro B3](../prompts/B3.md). |
+| B4 | Métricas, design thinking y análisis SDLC | Secciones 1 a 4, [investigación](../investigacion/metricas.md) y [registro B4](../prompts/B4.md). La medición de uso y la evolución posterior al corte requieren evidencia adicional. |
+| B4 | Seis binarios simultáneos y cuatro entregables al 30 de noviembre | **No acreditado.** Cinco criterios comprobados en el repositorio de cierre, acceso al dataset y SHA de la publicación pendientes. La ficha B4 fue integrada después del corte. |
+| B4 | Documentación viva | Flujo de generación preparado, pendiente de activación y verificación en Pages. |
+| B4 | Presentación y defensa | La retroalimentación del profesor acredita 3 de 3 puntos. |
+
+## 6. Sitio de documentación y mantenimiento
+
+La [portada](index.md) reúne la guía técnica, el contrato de datos, los entregables y sus fuentes. GitHub Actions genera el sitio desde Markdown versionado después de una validación exitosa en `main`. Las capturas agregadas y el censo de CI integran la documentación. Los listados de clientes y secretos quedan fuera de los archivos publicados.
+
+La URL prevista es `https://a01666361-beep.github.io/proyecto-churn/`. Al cierre de esta auditoría la cuenta disponible puede subir commits y carece de permisos para habilitar Pages. Una cuenta con permisos de administrador o mantenimiento debe seleccionar **GitHub Actions** en [Settings → Pages](https://github.com/a01666361-beep/proyecto-churn/settings/pages). Luego puede volver a ejecutar la validación en `main` o relanzar el flujo de documentación para el commit vigente.
