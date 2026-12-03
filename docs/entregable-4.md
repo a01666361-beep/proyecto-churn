@@ -4,24 +4,24 @@ https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998
 
 # Entregable 4 · Sostenible y medible
 
-Equipo 5 · CartPulse Analytics. Corte original: 30 de noviembre de 2026, commit [`40bf596`](https://github.com/a01666361-beep/proyecto-churn/commit/40bf5961cab51dda42abf72998e66e0319b56b06), con su corrida verde [#50](https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998). Con la prórroga concedida por el profesor, la integración y las verificaciones se completaron el 2 de diciembre; cada una lleva su fecha.
+Equipo 5 · CartPulse Analytics. Corte original: 30 de noviembre de 2026, commit [`40bf596`](https://github.com/a01666361-beep/proyecto-churn/commit/40bf5961cab51dda42abf72998e66e0319b56b06), con su corrida verde [#50](https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998). Con la prórroga que nos concedió el profesor, completamos la integración y las verificaciones el 2 de diciembre; cada una lleva su fecha.
 
 ## 1. Métricas del producto contra su línea base
 
-El tablero ayuda a priorizar clientes activos y países para una campaña de retención. El indicador aplica la regla de carrito abandonado superior a 71.25% y al menos seis llamadas a servicio a los clientes activos. Recálculo con el CSV del cierre, sin filtros. El CSV es un corte estático de 50,000 clientes, sin una segunda observación comparable.
+Nuestro tablero ayuda a priorizar clientes activos y países para una campaña de retención. El indicador aplica la regla de carrito abandonado superior a 71.25% y al menos seis llamadas a servicio a los clientes activos. Recalculamos con el CSV del cierre, sin filtros. El CSV es un corte estático de 50,000 clientes, sin una segunda observación comparable.
 
 | Indicador | Línea base B1 | Recálculo del corte | Meta e implicación |
 |---|---:|---:|---|
 | Activos en perfil de riesgo | 2,401 de 35,550 (6.7539%) | 2,401 de 35,550 (6.7539%) | B1 fijó < 5.0% y el 12 de noviembre se ajustó a < 4.5%. La observación queda 2.2539 puntos porcentuales por encima del umbral vigente. |
 | Abandono histórico | 14,450 de 50,000 (28.9%) | 14,450 de 50,000 (28.9%) | Referencia del mismo CSV para interpretar segmentos. |
 
-Evidencia del cálculo en [objetivo de negocio](../negocio.md), [indicadores](../src/indicadores.py) y [cambio de meta](https://github.com/a01666361-beep/proyecto-churn/commit/0e05879dfa42). **Implicación:** el tablero ya identifica a los 2,401 clientes a contactar. Para saber si la campaña baja el indicador a menos de 4.5% se necesita un segundo corte con la misma regla y el mismo denominador.
+Evidencia del cálculo en [objetivo de negocio](../negocio.md), [indicadores](../src/indicadores.py) y [cambio de meta](https://github.com/a01666361-beep/proyecto-churn/commit/0e05879dfa42). **Implicación:** el tablero ya identifica a los 2,401 clientes a contactar. Para saber si la campaña baja el indicador a menos de 4.5% necesitamos un segundo corte con la misma regla y el mismo denominador.
 
 ### Prueba de uso de CartPulse
 
 #### Comparación observada de Canadá y Japón
 
-Prueba cronometrada del 2 de diciembre, una persona (`n = 1`): **3 min 25 s (205 s)**. Consigna: comparar Canadá y Japón en la vista de Andrea y elegir el país con mayor porcentaje de activos en riesgo. Eligió **Japón** porque su porcentaje era ligeramente mayor, que es la respuesta correcta.
+Hicimos una prueba cronometrada el 2 de diciembre con una persona (`n = 1`): **3 min 25 s (205 s)**. Consigna: comparar Canadá y Japón en la vista de Andrea y elegir el país con mayor porcentaje de activos en riesgo. Eligió **Japón** porque su porcentaje era ligeramente mayor, que es la respuesta correcta.
 
 | País | Activos en riesgo | Total de activos | Porcentaje en el tablero | Porcentaje recalculado |
 |---|---:|---:|---:|---:|
@@ -36,7 +36,7 @@ Diferencia recalculada: **0.15 puntos porcentuales a favor de Japón**. Los cont
 
 #### Primer intento reportado
 
-El primer intento, con la comparación entre Reino Unido y Estados Unidos, tomó **9 minutos**. De ese intento solo se registró el tiempo. Proporciones recalculadas con la regla predeterminada sobre los activos de cada país:
+El primer intento, con la comparación entre Reino Unido y Estados Unidos, tomó **9 minutos**. De ese intento solo registramos el tiempo. Recalculamos las proporciones con la regla predeterminada sobre los activos de cada país:
 
 | País | Activos en riesgo | Total de activos | Porcentaje en riesgo |
 |---|---:|---:|---:|
@@ -49,7 +49,7 @@ Respuesta correcta: priorizar Reino Unido, con 0.62 puntos porcentuales más de 
 
 ## 2. Las cuatro métricas del pipeline
 
-**Ventana** · Del 12 al 30 de noviembre de 2026, ambos inclusive, 19 días en hora de Ciudad de México. Censo de [GitHub Actions](https://github.com/a01666361-beep/proyecto-churn/actions/workflows/validacion-datos.yml). La población principal son los 38 pushes a `main` evaluados por Validación del contrato de datos. La columna de todos los eventos incluye también pull requests y una ejecución manual. Las 50 corridas terminaron en el primer intento, con un job por corrida. [CSV con SHA, timestamps y enlaces a cada corrida](evidencias/censo-actions-2026-11.csv).
+**Ventana** · Del 12 al 30 de noviembre de 2026, ambos inclusive, 19 días en hora de Ciudad de México. Censo de [GitHub Actions](https://github.com/a01666361-beep/proyecto-churn/actions/workflows/validacion-datos.yml). Tomamos como población principal los 38 pushes a `main` evaluados por Validación del contrato de datos. La columna de todos los eventos incluye también pull requests y una ejecución manual. Las 50 corridas terminaron en el primer intento, con un job por corrida. [CSV con SHA, timestamps y enlaces a cada corrida](evidencias/censo-actions-2026-11.csv).
 
 | Métrica de la rúbrica | Pushes de `main` | Todos los eventos | Lectura operativa |
 |---|---:|---:|---|
@@ -60,13 +60,13 @@ Respuesta correcta: priorizar Reino Unido, con 0.62 puntos porcentuales más de 
 
 Las siete rojas de `main`, de la [#19](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44193881525) a la [#25](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44197003942), emparejan con la [#26](https://github.com/a01666361-beep/proyecto-churn/actions/runs/44197156741). La primera roja y la recuperación están separadas por **21 min 46 s**. Ese intervalo describe una racha de CI. El último verde del corte fue la [#50](https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998), el 25 de noviembre a las 20:37:55 en Ciudad de México (26 de noviembre a las 02:37:55 UTC), con 59 pruebas. El 30 de noviembre carece de corridas.
 
-Streamlit Cloud despliega desde `main` sin registrar el SHA en GitHub Deployments, así que las cuatro métricas se miden sobre las corridas de CI, que es lo que pide la rúbrica.
+Streamlit Cloud despliega desde `main` sin registrar el SHA en GitHub Deployments, así que medimos las cuatro métricas sobre las corridas de CI, que es lo que pide la rúbrica.
 
 **Implicación:** con unos 11 cambios validados por semana y alrededor de un minuto del commit a la confirmación, un ajuste al tablero llega a la URL el mismo día. La única racha roja se resolvió en menos de 22 minutos.
 
 ### Registro de Streamlit del 2 de diciembre
 
-El log de **Manage app → Download log** registró el arranque de `main/app.py` a las 23:12:58 UTC y cuatro actualizaciones. Cada actualización se empareja con la corrida de Actions más cercana, porque el log no incluye el SHA.
+El log de **Manage app → Download log** registró el arranque de `main/app.py` a las 23:12:58 UTC y cuatro actualizaciones. Emparejamos cada actualización con la corrida de Actions más cercana, porque el log no incluye el SHA.
 
 | Inicio de actualización (UTC) | Streamlit confirmó actualización (UTC) | Corrida cercana de GitHub Actions |
 |---|---|---|
@@ -81,7 +81,7 @@ Log descargado el 2 de diciembre a las 23:54 UTC. Queda fuera de la ventana de m
 
 ### Evolución documentada
 
-En octubre se construyó un mini prototipo HTML con cinco KPI y una regla provisional de inactividad, soporte y antigüedad. Se usaban 200,000 registros, ciudad, género, tipo de suscripción y edad. El documento original `Contenido_PDF_Visualizaciones_y_Prototipo_KPIs.md` registra esa decisión y sus límites. Después, la nueva base de 50,000 registros obligó a replantear las variables y el denominador. El wireframe corregido del bloque 1 presenta tres KPI principales con país, género, edad y criterio configurable. Este wireframe es la referencia visual comparable, no el primer prototipo HTML.
+En octubre construimos un mini prototipo HTML con cinco KPI y una regla provisional de inactividad, soporte y antigüedad. Usábamos 200,000 registros, ciudad, género, tipo de suscripción y edad. Nuestro documento original `Contenido_PDF_Visualizaciones_y_Prototipo_KPIs.md` registra esa decisión y sus límites. Después, la nueva base de 50,000 registros nos obligó a replantear las variables y el denominador. El wireframe corregido del bloque 1 presenta tres KPI principales con país, género, edad y criterio configurable. Este wireframe es la referencia visual comparable, no el primer prototipo HTML.
 
 ![Wireframe corregido del bloque 1](evidencias/02-wireframe-b1.png)
 
@@ -94,12 +94,12 @@ En octubre se construyó un mini prototipo HTML con cinco KPI y una regla provis
 | Antes | Después | Por qué se cambió | Evidencia |
 |---|---|---|---|
 | Tres tarjetas principales (activos, abandono, riesgo) | Dos tarjetas accionables; conteos en subtítulos y peso del grupo | Retroalimentación posterior: eliminar total como KPI principal, concentrarse en la decisión | [Commit de resumen y recomendaciones](https://github.com/a01666361-beep/proyecto-churn/commit/7f996f6bb530), README, figuras |
-| Una pantalla de análisis | Tres vistas por persona y navegación por función | Se identificaron tareas distintas de retención, operación y presupuesto | [Commit tres pantallas](https://github.com/a01666361-beep/proyecto-churn/commit/3caaad3b5904) |
+| Una pantalla de análisis | Tres vistas por persona y navegación por función | Identificamos tareas distintas de retención, operación y presupuesto | [Commit tres pantallas](https://github.com/a01666361-beep/proyecto-churn/commit/3caaad3b5904) |
 | Gráficas con títulos de variables | Pregunta y ayuda de interpretación, con una decisión por gráfica | Evitar gráficas decorativas o sin propósito | [Entregable 3](https://github.com/a01666361-beep/proyecto-churn/blob/main/docs/entregable-3.md) |
 | Tabla de datos accesible en el wireframe | Lista individual oculta por defecto y limitada a roles autorizados | Reducir exposición y ruido; mínimo privilegio | [Acceso por rol](https://github.com/a01666361-beep/proyecto-churn/blob/main/src/acceso.py) |
 | Diseño claro, barras azules/naranjas | Tema oscuro CartPulse con contraste comprobado, etiquetas y texto | Identidad visual y legibilidad verificable | [Investigación 3](https://github.com/a01666361-beep/proyecto-churn/blob/main/investigacion/entregable-3.md) |
 
-**Alternativas descartadas:** (1) la regla de riesgo de siete llamadas y cinco o menos logins, propuesta por la IA, en favor de carrito >71.25% y seis llamadas a partir del árbol de decisión del equipo; (2) la explicación de KPI mediante hover que tapaba cifras, en favor de un desplegable; (3) la autenticación por un mero selector de rol, por no proteger datos. Fuentes: [registro histórico B1](https://github.com/a01666361-beep/proyecto-churn/blob/40bf5961cab51dda42abf72998e66e0319b56b06/prompts/contrato-prompts.md) e investigación B3.
+**Alternativas descartadas:** (1) la regla de riesgo de siete llamadas y cinco o menos logins, propuesta por la IA, en favor de carrito >71.25% y seis llamadas a partir de nuestro árbol de decisión; (2) la explicación de KPI mediante hover que tapaba cifras, en favor de un desplegable; (3) la autenticación por un mero selector de rol, por no proteger datos. Fuentes: [registro histórico B1](https://github.com/a01666361-beep/proyecto-churn/blob/40bf5961cab51dda42abf72998e66e0319b56b06/prompts/contrato-prompts.md) e investigación B3.
 
 ### Trazabilidad de las etapas
 
@@ -113,11 +113,11 @@ En octubre se construyó un mini prototipo HTML con cinco KPI y una regla provis
 | 12 nov | Test | [Contrato de datos y prueba de error](https://github.com/a01666361-beep/proyecto-churn/commit/aa5c2e701a1d). |
 | 25 nov | Deploy / iterar | [Entregable 3 integrado](https://github.com/a01666361-beep/proyecto-churn/commit/40bf5961cab51dda42abf72998e66e0319b56b06): preguntas, contraste, estado vacío y roles. |
 
-Cada etapa tiene fecha y un artefacto en el repositorio. Las pruebas con usuarios formales se limitan a la prueba de uso de la sección 1.
+Cada etapa tiene fecha y un artefacto en el repositorio. Nuestra prueba con usuarios es la prueba de uso de la sección 1.
 
 ## 4. Análisis del registro de prompts por etapa del SDLC
 
-Se analizaron los registros B1, B2, B3 y B4. La unidad de análisis es la solicitud principal numerada; los seguimientos cuentan con su solicitud y una solicitud puede cubrir varias etapas. B1 tiene ocho entradas, B2 una y B3 tres.
+Analizamos los registros B1, B2, B3 y B4. La unidad de análisis es la solicitud principal numerada; los seguimientos cuentan con su solicitud y una solicitud puede cubrir varias etapas. B1 tiene ocho entradas, B2 una y B3 tres.
 
 | Etapa | Evidencia en los registros | Qué se delegó | Qué no se delegó / decisión del equipo |
 |---|---|---|---|
@@ -128,7 +128,7 @@ Se analizaron los registros B1, B2, B3 y B4. La unidad de análisis es la solici
 | Deploy | B1 #7–8; B3 #1–3 | Guía de publicación y matriz de permisos | Integración en main, secretos, aprobación de acceso y despliegue real |
 | Maintain | B4 (2 dic) | Auditoría contra la rúbrica, censo de CI, documentación y publicación del sitio | Verificar cifras, aprobar corrección, medir uso y publicar conservando el historial |
 
-B1 concentra diseño e implementación; B2 traslada controles a Test; B3 incorpora verificación y despliegue; B4 es Maintain. La IA propuso una regla de riesgo que el equipo descartó en favor del árbol de decisión; también propuso explicaciones por hover que se sustituyeron. Delegamos la implementación, no la decisión de negocio. B1 #4 y #6 son reconstrucciones y así están marcadas.
+B1 concentra diseño e implementación; B2 traslada controles a Test; B3 incorpora verificación y despliegue; B4 es Maintain. La IA propuso una regla de riesgo que descartamos en favor de nuestro árbol de decisión; también propuso explicaciones por hover que sustituimos. Delegamos la implementación, no la decisión de negocio. B1 #4 y #6 son reconstrucciones y así están marcadas.
 
 Fuentes: [B1 histórico](https://github.com/a01666361-beep/proyecto-churn/blob/40bf5961cab51dda42abf72998e66e0319b56b06/prompts/contrato-prompts.md), [B2](https://github.com/a01666361-beep/proyecto-churn/blob/40bf5961cab51dda42abf72998e66e0319b56b06/prompts/B2.md), [B3](https://github.com/a01666361-beep/proyecto-churn/blob/40bf5961cab51dda42abf72998e66e0319b56b06/prompts/B3.md), [B4](https://github.com/a01666361-beep/proyecto-churn/blob/main/prompts/B4.md).
 
@@ -152,7 +152,7 @@ Corrida verde del cierre: [#50](https://github.com/a01666361-beep/proyecto-churn
 | B4 | Documentación viva | **Publicada.** [Sitio](https://a01666361-beep.github.io/proyecto-churn/) generado por el [workflow de documentación](../.github/workflows/documentacion.yml) tras la validación de `main` ([corrida #8](https://github.com/a01666361-beep/proyecto-churn/actions/runs/47007836659), build y deploy en verde). |
 | B4 | Presentación y defensa | La retroalimentación del profesor acredita 3 de 3 puntos. |
 
-**Tablero publicado, 2 de diciembre de 2026.** La sesión de Equipo mostró 50,000 clientes, 14,450 abandonos, 35,550 activos y 2,401 activos en perfil de riesgo. En la vista de Luis, el contrato de datos reportó 28 de 28 columnas correctas. En la vista de Andrea aparecieron las preguntas de las gráficas inspeccionadas. La app publicada corre [`app.py` en `main`](https://github.com/a01666361-beep/proyecto-churn/blob/main/app.py).
+**Tablero publicado, 2 de diciembre de 2026.** La sesión de Equipo mostró 50,000 clientes, 14,450 abandonos, 35,550 activos y 2,401 activos en perfil de riesgo. En la vista de Luis, el contrato de datos reportó 28 de 28 columnas correctas. En la vista de Andrea aparecieron las preguntas de las gráficas que revisamos. La app publicada corre [`app.py` en `main`](https://github.com/a01666361-beep/proyecto-churn/blob/main/app.py).
 
 ![Resumen del tablero publicado en una sesión de demostración, con cifras agregadas y contrato de datos](evidencias/04-resumen-publicado-2026-12-02.jpg)
 
