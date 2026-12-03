@@ -30,7 +30,7 @@ Dashboard en Streamlit con un **resumen general**, **tres pantallas (una por use
 - [Investigación de métricas](investigacion/metricas.md) y [registro B4](prompts/B4.md).
 - [Registro B1 recuperado](prompts/B1.md), [objetivo de negocio](negocio.md), [fichas por gráfica](graficas.md) y [matriz de acceso](acceso.md).
 
-Integración documental posterior al cierre. Consulta la [portada de la documentación](docs/index.md). La [URL prevista de GitHub Pages](https://a01666361-beep.github.io/proyecto-churn/) seguía pendiente de activación el 2 de diciembre de 2026.
+Integración documental del 2 de diciembre, posterior al corte original del 30 de noviembre. El equipo informó de una prórroga para completar el trabajo. Consulta la [portada de la documentación](docs/index.md). La [URL prevista de GitHub Pages](https://a01666361-beep.github.io/proyecto-churn/) seguía pendiente de activación el 2 de diciembre de 2026.
 
 ## Documentos del entregable
 

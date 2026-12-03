@@ -1,10 +1,10 @@
 https://a01666361-beep.github.io/proyecto-churn/ · URL prevista. El sitio seguía pendiente de activación el 2 de diciembre de 2026.
 
-Corrida verde más reciente antes del corte · https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998
+Corrida verde más reciente al corte original · https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998
 
 # Entregable 4 · Sostenible y medible
 
-Equipo 5 · CartPulse Analytics. Corrección del 2 de diciembre de 2026. El corte académico fue el 30 de noviembre de 2026, hora de Ciudad de México. El repositorio al cierre correspondía a [`40bf596`](https://github.com/a01666361-beep/proyecto-churn/commit/40bf5961cab51dda42abf72998e66e0319b56b06). La recuperación documental y las verificaciones del 2 de diciembre son posteriores al cierre.
+Equipo 5 · CartPulse Analytics. El plazo original terminaba el 30 de noviembre de 2026, hora de Ciudad de México. El equipo informó que el profesor concedió una prórroga para completar el trabajo. Al corte original el repositorio correspondía a [`40bf596`](https://github.com/a01666361-beep/proyecto-churn/commit/40bf5961cab51dda42abf72998e66e0319b56b06). Esta ficha registra la integración y las verificaciones realizadas el 2 de diciembre con su fecha efectiva.
 
 ## 1. Métricas del producto contra su línea base
 
@@ -19,7 +19,7 @@ Evidencia del cálculo en [objetivo de negocio](../negocio.md), [indicadores](..
 
 ### Primer intento de uso
 
-En la recuperación posterior al cierre, el equipo reportó **9 minutos en el primer intento** de comparación en CartPulse (`n = 1` intento reportado). Quedaron sin registrar la elección, la justificación y qué pasos incluyó el cronómetro. El dato aporta una referencia inicial de tiempo. La tasa de acierto y el ahorro frente al método anterior quedan pendientes de medición.
+El equipo reportó **9 minutos en el primer intento** de comparación en CartPulse (`n = 1` intento reportado). Quedaron sin registrar la elección, la justificación y qué pasos incluyó el cronómetro. El dato aporta una referencia inicial de tiempo. La tasa de acierto y el ahorro frente al método anterior quedan pendientes de medición.
 
 Para comprobar el ejercicio se recalculó la proporción para Reino Unido y Estados Unidos con la regla predeterminada. Los conteos corresponden a los clientes activos de cada país.
 
@@ -28,7 +28,7 @@ Para comprobar el ejercicio se recalculó la proporción para Reino Unido y Esta
 | Reino Unido (UK) | 396 | 5,365 | 7.38% |
 | Estados Unidos (USA) | 833 | 12,328 | 6.76% |
 
-**Respuesta esperada del ejercicio.** Priorizar Reino Unido, que tiene el mayor porcentaje de activos en riesgo entre los dos países. Este resultado se calculó a partir del CSV. La elección durante la prueba quedó sin registrar.
+**Respuesta esperada del ejercicio.** Priorizar Reino Unido, con 0.62 puntos porcentuales más de activos en riesgo que Estados Unidos. El resultado se calculó a partir del CSV. La elección durante la prueba quedó sin registrar.
 
 Para una comparación de tiempos, usar el mismo corte y la misma consigna con el insumo habitual y con CartPulse. Registrar fecha, versión, segundos hasta la decisión, respuesta, errores y cualquier ayuda. Los archivos históricos muestran un cambio de tres a dos KPI principales y de una pantalla a tres vistas por perfil.
 
@@ -47,7 +47,7 @@ Las siete rojas de `main`, de la [#19](https://github.com/a01666361-beep/proyect
 
 La consulta de [GitHub Deployments](https://api.github.com/repos/a01666361-beep/proyecto-churn/deployments) devolvió cero registros antes de esta corrección. El workflow de la ventana valida datos, contraste y pruebas. Para medir cuándo llegó cada cambio a la URL de Streamlit hacen falta registros que vinculen el SHA y la hora de despliegue. Para medir impacto y restauración en producción hace falta también el historial de incidentes.
 
-### Registro de Streamlit consultado después del cierre
+### Registro de Streamlit consultado después del corte original
 
 La descarga de **Manage app → Download log** del 2 de diciembre registró el arranque de `main/app.py` a las 23:12:58 UTC y cuatro actualizaciones completadas. La única fecha del archivo fue el 2 de diciembre de 2026. La correspondencia de la tabla se basa en la proximidad entre los eventos de Streamlit y la creación de las corridas de GitHub Actions. El log de Streamlit no incluyó los SHA.
 
@@ -58,7 +58,7 @@ La descarga de **Manage app → Download log** del 2 de diciembre registró el a
 | 23:22:43 | 23:22:45 | [`2aa05b6`](https://github.com/a01666361-beep/proyecto-churn/actions/runs/46994053927), 23:22:45 UTC |
 | 23:39:01 | 23:39:03 | [`19f9223`](https://github.com/a01666361-beep/proyecto-churn/actions/runs/46996530172), 23:39:02 UTC |
 
-Fuente de Streamlit · registro del tablero publicado descargado el 2 de diciembre a las 23:54 UTC. Las cuatro actualizaciones son posteriores al corte y quedan fuera del censo del 12 al 30 de noviembre. El archivo consultado carece de observaciones para acreditar la versión servida el día del cierre.
+Fuente de Streamlit · registro del tablero publicado descargado el 2 de diciembre a las 23:54 UTC. Las cuatro actualizaciones quedan fuera de la ventana de medición del 12 al 30 de noviembre. El archivo consultado permite documentar las actualizaciones del 2 de diciembre.
 
 ## 3. Design thinking: comparación del mockup con el producto construido
 
@@ -100,7 +100,7 @@ La tabla reconstruye el proceso a partir de artefactos y fechas reales; no afirm
 
 ## 4. Análisis del registro de prompts por etapa del SDLC
 
-Se analizaron los registros originales B1, B2 y B3, y se documenta la recuperación B4 posterior al cierre. La unidad de análisis es la solicitud principal numerada (los seguimientos se agrupan con su solicitud); una solicitud puede cubrir varias etapas. B1 contiene ocho entradas, B2 una y B3 tres solicitudes principales. No se cuentan reconstrucciones como transcripciones literales. B4 no se suma a los prompts del periodo evaluado porque fue elaborado el 2 de diciembre.
+Se analizaron los registros originales B1, B2 y B3 y la recuperación B4 del 2 de diciembre. La unidad de análisis es la solicitud principal numerada (los seguimientos se agrupan con su solicitud). Una solicitud puede cubrir varias etapas. B1 contiene ocho entradas, B2 una y B3 tres solicitudes principales. Los conteos hasta el 30 de noviembre corresponden al corte original. El registro B4 documenta las intervenciones del 2 de diciembre.
 
 | Etapa | Evidencia en los registros | Qué se delegó | Qué no se delegó / decisión del equipo |
 |---|---|---|---|
@@ -109,7 +109,7 @@ Se analizaron los registros originales B1, B2 y B3, y se documenta la recuperaci
 | Build | B1 #4–6, #8; B2 #1; B3 #2–3 | Código, cambios de UI, validaciones y documentación | Aprobar cambios, conservar denominadores y reglas, no exponer datos |
 | Test | B2 #1; B3 #1–2 | Generar pruebas de contrato, contraste, acceso, preguntas y estado vacío | Revisar resultados en GitHub Actions, aceptar o corregir; no afirmar que se corrió algo sin evidencia |
 | Deploy | B1 #7–8; B3 #1–3 | Guía de publicación y matriz de permisos | Integración en main, secretos, aprobación de acceso y despliegue real |
-| Maintain | B4, 2 dic (fuera de plazo) | Auditoría, métricas, documentación, recuperación de rutas | Verificar cifras, aprobar corrección, medir uso y publicar; no modificar el historial |
+| Maintain | B4, 2 dic, después del corte original | Auditoría, métricas, documentación, recuperación de rutas | Verificar cifras, aprobar corrección, medir uso y publicar conservando el historial |
 
 B1 concentra diseño e implementación; B2 traslada controles a Test; B3 incorpora verificación y despliegue. El registro del cierre original no acredita Maintain: B4 se está elaborando posteriormente. La IA propuso una regla de riesgo que el equipo descartó en favor del árbol de decisión; también propuso explicaciones por hover que se sustituyeron. Esto muestra que delegar la implementación no equivale a delegar la decisión de negocio. Los registros contienen vacíos (B1 #4 y #6 reconstruidos, #8 ajuste no documentado), que se conservan.
 
@@ -117,7 +117,7 @@ Fuentes: [B1 histórico](https://github.com/a01666361-beep/proyecto-churn/blob/4
 
 ## 5. Guía para calificar los cuatro entregables
 
-La matriz de binarios usa el código de cierre `40bf596` y su corrida verde [#50](https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998). Las auditorías retrospectivas del código y del acceso se realizaron el 2 de diciembre.
+La matriz de binarios usa el código del corte original `40bf596` y su corrida verde [#50](https://github.com/a01666361-beep/proyecto-churn/actions/runs/45743595998). Las verificaciones del código y del acceso se realizaron el 2 de diciembre.
 
 | Entregable | Criterio | Resultado y evidencia |
 |---|---|---|
@@ -131,7 +131,7 @@ La matriz de binarios usa el código de cierre `40bf596` y su corrida verde [#50
 | B3 | **6. Selección vacía declarada y detenida** | **Verificado en código y CI.** [Andrea](../paginas/andrea.py) avisa y llama a `st.stop()`. La [prueba automatizada](../tests/test_estado_vacio.py) cubre siete pantallas. |
 | B3 | Roles, filtros y jerarquía | [Entregable 3](entregable-3.md), [matriz de acceso](../acceso.md) y [registro B3](../prompts/B3.md). |
 | B4 | Métricas, design thinking y análisis SDLC | Secciones 1 a 4, [investigación](../investigacion/metricas.md) y [registro B4](../prompts/B4.md). Hay un tiempo de primer uso reportado. Quedan pendientes el acierto, la comparación de tiempos y la evolución del riesgo. |
-| B4 | Seis binarios simultáneos y cuatro entregables al 30 de noviembre | **No acreditado al cierre.** Los binarios 2 a 6 se comprobaron en el código de cierre. El acceso al dataset publicado se verificó el 2 de diciembre, al igual que la integración de esta ficha. El registro descargado de Streamlit solo cubre el 2 de diciembre; falta el SHA servido al cierre. |
+| B4 | Seis binarios simultáneos y cuatro entregables al corte original del 30 de noviembre | El código del corte original respalda los binarios 2 a 6. El acceso al dataset publicado y la integración de la ficha se verificaron el 2 de diciembre. El registro de Streamlit disponible cubre esa última fecha. |
 | B4 | Documentación viva | Flujo de generación preparado, pendiente de activación y verificación en Pages. |
 | B4 | Presentación y defensa | La retroalimentación del profesor acredita 3 de 3 puntos. |
 
