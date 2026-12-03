@@ -17,9 +17,26 @@ El tablero ayuda a priorizar clientes activos y países para una campaña de ret
 
 Evidencia del cálculo en [objetivo de negocio](../negocio.md), [indicadores](../src/indicadores.py) y [cambio de meta](https://github.com/a01666361-beep/proyecto-churn/commit/0e05879dfa42). Para medir la evolución del riesgo hace falta un corte posterior comparable, con la misma regla y el mismo denominador. Para atribuir un cambio a la campaña se necesitan fechas, clientes elegibles asignados a campaña y a comparación, y sus resultados observados.
 
-### Primer intento de uso
+### Prueba de uso de CartPulse
 
-El equipo reportó **9 minutos en el primer intento** de comparación en CartPulse (`n = 1` intento reportado). Quedaron sin registrar la elección, la justificación y qué pasos incluyó el cronómetro. El dato aporta una referencia inicial de tiempo. La tasa de acierto y el ahorro frente al método anterior quedan pendientes de medición.
+#### Comparación observada de Canadá y Japón
+
+El equipo reportó el 2 de diciembre una prueba cronometrada de **3 min 25 s (205 s)**, correspondiente a un ejercicio (`n = 1`). La consigna fue comparar Canadá y Japón en la vista de Andrea y elegir el país con mayor porcentaje de clientes activos en riesgo. El equipo **eligió Japón** y explicó que el porcentaje era ligeramente mayor. La respuesta cumple el criterio del ejercicio.
+
+| País | Activos en riesgo | Total de activos | Porcentaje en el tablero | Porcentaje recalculado |
+|---|---:|---:|---:|---:|
+| Canadá (Canada) | 283 | 4,255 | 6.7% | 6.65% |
+| Japón (Japan) | 125 | 1,839 | 6.8% | 6.80% |
+
+La diferencia recalculada fue de **0.15 puntos porcentuales a favor de Japón**. Los conteos de ambas capturas coinciden con el CSV. El recorte de Canadá se identificó por sus 6,023 registros y sus conteos de activos.
+
+![Vista de Andrea en la prueba con Canadá, con 283 de 4,255 activos en riesgo](evidencias/05-prueba-canada.png)
+
+![Vista de Andrea en la prueba con Japón, con 125 de 1,839 activos en riesgo](evidencias/06-prueba-japon.png)
+
+#### Primer intento reportado
+
+El equipo reportó **9 minutos en el primer intento** de comparación en CartPulse. Quedaron sin registrar la elección, la justificación y qué pasos incluyó el cronómetro. Ese intento correspondía a la comparación entre Reino Unido y Estados Unidos. La observación de Canadá y Japón documenta otra tarea. La comparación con el método anterior y el impacto de una campaña quedan pendientes de medición.
 
 Para comprobar el ejercicio se recalculó la proporción para Reino Unido y Estados Unidos con la regla predeterminada. Los conteos corresponden a los clientes activos de cada país.
 
@@ -130,7 +147,7 @@ La matriz de binarios usa el código del corte original `40bf596` y su corrida v
 | B3 | **5. Contraste WCAG 2.2 AA comprobado por el pipeline** | **Verificado para la paleta revisada.** Los 38 pares evaluados alcanzaron su umbral. Los mínimos observados fueron 4.73:1 en texto normal, 3.12:1 en texto grande y 3.11:1 en elementos no textuales. [Cálculo de contraste](../src/contraste.py), [pruebas](../tests/test_contraste.py) y paso de contraste aprobado en la corrida #50. |
 | B3 | **6. Selección vacía declarada y detenida** | **Verificado en código y CI.** [Andrea](../paginas/andrea.py) avisa y llama a `st.stop()`. La [prueba automatizada](../tests/test_estado_vacio.py) cubre siete pantallas. |
 | B3 | Roles, filtros y jerarquía | [Entregable 3](entregable-3.md), [matriz de acceso](../acceso.md) y [registro B3](../prompts/B3.md). |
-| B4 | Métricas, design thinking y análisis SDLC | Secciones 1 a 4, [investigación](../investigacion/metricas.md) y [registro B4](../prompts/B4.md). Hay un tiempo de primer uso reportado. Quedan pendientes el acierto, la comparación de tiempos y la evolución del riesgo. |
+| B4 | Métricas, design thinking y análisis SDLC | Secciones 1 a 4, [investigación](../investigacion/metricas.md) y [registro B4](../prompts/B4.md). Se documentó una decisión acertada en 3 min 25 s con capturas. Quedan pendientes la comparación con el método anterior y la evolución del riesgo. |
 | B4 | Seis binarios simultáneos y cuatro entregables al corte original del 30 de noviembre | El código del corte original respalda los binarios 2 a 6. El acceso al dataset publicado y la integración de la ficha se verificaron el 2 de diciembre. El registro de Streamlit disponible cubre esa última fecha. |
 | B4 | Documentación viva | Flujo de generación preparado, pendiente de activación y verificación en Pages. |
 | B4 | Presentación y defensa | La retroalimentación del profesor acredita 3 de 3 puntos. |

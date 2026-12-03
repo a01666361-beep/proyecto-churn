@@ -27,6 +27,8 @@ EVIDENCE = {
     "docs/evidencias/02-wireframe-b1.png",
     "docs/evidencias/03-dashboard-final.png",
     "docs/evidencias/04-resumen-publicado-2026-12-02.jpg",
+    "docs/evidencias/05-prueba-canada.png",
+    "docs/evidencias/06-prueba-japon.png",
     "docs/evidencias/censo-actions-2026-11.csv",
 }
 CSS = """

@@ -29,6 +29,6 @@ CartPulse permite analizar el abandono y priorizar acciones para clientes activo
 - 2,401 de 35,550 activos en el perfil de riesgo (6.75%); meta propuesta < 4.5%.
 - 59 pruebas de la suite aprobadas en el último CI de la versión analizada.
 
-El [entregable 4](entregable-4.md) documenta el corte de los datos, el censo de CI y el primer tiempo de uso reportado por el equipo.
+El [entregable 4](entregable-4.md) documenta el corte de los datos, el censo de CI y la prueba cronometrada de comparación entre Canadá y Japón.
 
 [Dashboard Streamlit](https://proyecto-churn-kble5abrozjksmebbubndb.streamlit.app) · [Repositorio](https://github.com/a01666361-beep/proyecto-churn) · [Historial de CI](https://github.com/a01666361-beep/proyecto-churn/actions)
