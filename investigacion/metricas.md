@@ -1,6 +1,6 @@
 # Investigación 4 · Métricas del producto y mantenimiento
 
-Equipo 5 · CartPulse Analytics · Elaboración de recuperación: 2 de diciembre de 2026
+Equipo 5 · CartPulse Analytics · 2 de diciembre de 2026
 
 ## 1. Medir si el producto sirve
 
@@ -12,7 +12,7 @@ Aplicación: Andrea debe elegir un segmento accionable; Luis debe decidir si los
 
 Las cuatro métricas clásicas DORA son frecuencia de despliegue, lead time de cambio, tasa de fallos de cambios y tiempo de recuperación. El marco actual distingue tiempo de recuperación de despliegues fallidos e incorpora una quinta métrica de retrabajo. La rúbrica original exige esas cuatro y operacionaliza sus cálculos mediante GitHub Actions: éxitos por ventana, timestamp del commit al despliegue, rojas sobre total, y roja a verde siguiente. Las definiciones de DORA se refieren a producción, no a commits ni a tests.
 
-El pipeline de CartPulse verifica contraste, contrato y comportamiento de la app. Podemos medir frecuencia de ejecuciones, duración, tasa de fallos y recuperación de CI. Un fallo intencional en una rama de demostración es evidencia de detección, no un incidente de producción. Separar fallos deliberados evita interpretar un control que funciona como un problema del producto. Para los números de la rúbrica se necesita el censo de Actions, no una muestra seleccionada. El término despliegue se usa como proxy de corrida verde; la publicación real en Streamlit exige una comprobación independiente. No se inventan cifras ante ausencia de fuentes.
+El pipeline de CartPulse verifica contraste, contrato y comportamiento de la app. Podemos medir frecuencia de ejecuciones, duración, tasa de fallos y recuperación de CI. Un fallo intencional en una rama de demostración es evidencia de detección, no un incidente de producción. Separar fallos deliberados evita interpretar un control que funciona como un problema del producto. Para los números de la rúbrica se necesita el censo de Actions, no una muestra seleccionada. El término despliegue se usa como proxy de corrida verde; la publicación real en Streamlit exige una comprobación independiente.
 
 ## 3. Design thinking y mantenimiento
 
