@@ -17,7 +17,20 @@ El tablero ayuda a priorizar clientes activos y países para una campaña de ret
 
 Evidencia del cálculo en [objetivo de negocio](../negocio.md), [indicadores](../src/indicadores.py) y [cambio de meta](https://github.com/a01666361-beep/proyecto-churn/commit/0e05879dfa42). Para medir la evolución del riesgo hace falta un corte posterior comparable, con la misma regla y el mismo denominador. Para atribuir un cambio a la campaña se necesitan fechas, clientes elegibles asignados a campaña y a comparación, y sus resultados observados.
 
-**Medición con personas pendiente.** Una persona autorizada de retención puede resolver el mismo caso con el insumo habitual y con CartPulse, usando el mismo corte de datos. La tarea es elegir un país y un segmento para retención y justificar la decisión con la regla de riesgo, el filtro, el numerador y el denominador. Se registra versión, fecha, segundos hasta la decisión, éxito según esos criterios, errores de interpretación y, si se recoge, satisfacción de 1 a 5. Un solo ejercicio se reporta como `n = 1`, con su fecha y condiciones. Los archivos históricos muestran un cambio de tres a dos KPI principales y de una pantalla a tres vistas por perfil, que describe la estructura del producto.
+### Primer intento de uso
+
+En la recuperación posterior al cierre, el equipo reportó **9 minutos en el primer intento** de comparación en CartPulse (`n = 1` intento reportado). Quedaron sin registrar la elección, la justificación y qué pasos incluyó el cronómetro. El dato aporta una referencia inicial de tiempo. La tasa de acierto y el ahorro frente al método anterior quedan pendientes de medición.
+
+Para comprobar el ejercicio se recalculó la proporción para Reino Unido y Estados Unidos con la regla predeterminada. Los conteos corresponden a los clientes activos de cada país.
+
+| País | Activos en riesgo | Total de activos | Porcentaje en riesgo |
+|---|---:|---:|---:|
+| Reino Unido (UK) | 396 | 5,365 | 7.38% |
+| Estados Unidos (USA) | 833 | 12,328 | 6.76% |
+
+**Respuesta esperada del ejercicio.** Priorizar Reino Unido, que tiene el mayor porcentaje de activos en riesgo entre los dos países. Este resultado se calculó a partir del CSV. La elección durante la prueba quedó sin registrar.
+
+Para una comparación de tiempos, usar el mismo corte y la misma consigna con el insumo habitual y con CartPulse. Registrar fecha, versión, segundos hasta la decisión, respuesta, errores y cualquier ayuda. Los archivos históricos muestran un cambio de tres a dos KPI principales y de una pantalla a tres vistas por perfil.
 
 ## 2. Las cuatro métricas del pipeline
 
@@ -117,7 +130,7 @@ La matriz de binarios usa el código de cierre `40bf596` y su corrida verde [#50
 | B3 | **5. Contraste WCAG 2.2 AA comprobado por el pipeline** | **Verificado para la paleta revisada.** Los 38 pares evaluados alcanzaron su umbral. Los mínimos observados fueron 4.73:1 en texto normal, 3.12:1 en texto grande y 3.11:1 en elementos no textuales. [Cálculo de contraste](../src/contraste.py), [pruebas](../tests/test_contraste.py) y paso de contraste aprobado en la corrida #50. |
 | B3 | **6. Selección vacía declarada y detenida** | **Verificado en código y CI.** [Andrea](../paginas/andrea.py) avisa y llama a `st.stop()`. La [prueba automatizada](../tests/test_estado_vacio.py) cubre siete pantallas. |
 | B3 | Roles, filtros y jerarquía | [Entregable 3](entregable-3.md), [matriz de acceso](../acceso.md) y [registro B3](../prompts/B3.md). |
-| B4 | Métricas, design thinking y análisis SDLC | Secciones 1 a 4, [investigación](../investigacion/metricas.md) y [registro B4](../prompts/B4.md). La medición de uso y la evolución posterior al corte requieren evidencia adicional. |
+| B4 | Métricas, design thinking y análisis SDLC | Secciones 1 a 4, [investigación](../investigacion/metricas.md) y [registro B4](../prompts/B4.md). Hay un tiempo de primer uso reportado. Quedan pendientes el acierto, la comparación de tiempos y la evolución del riesgo. |
 | B4 | Seis binarios simultáneos y cuatro entregables al 30 de noviembre | **No acreditado al cierre.** Los binarios 2 a 6 se comprobaron en el código de cierre. El acceso al dataset publicado se verificó el 2 de diciembre, al igual que la integración de esta ficha. El registro descargado de Streamlit solo cubre el 2 de diciembre; falta el SHA servido al cierre. |
 | B4 | Documentación viva | Flujo de generación preparado, pendiente de activación y verificación en Pages. |
 | B4 | Presentación y defensa | La retroalimentación del profesor acredita 3 de 3 puntos. |
