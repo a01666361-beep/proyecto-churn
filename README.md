@@ -24,13 +24,13 @@ Dashboard en Streamlit con un **resumen general**, **tres pantallas (una por use
 | Retroalimentación posterior: quitar el total de clientes; con uno o dos indicadores basta | Se quitó la tarjeta de clientes. Quedan 2 KPI: tasa de abandono y activos en perfil de riesgo | `paginas/andrea.py`, `src/seccion_kpis.py` |
 | Retroalimentación posterior: agregar un resumen general al inicio y recomendaciones finales | Pantalla 00 (situación, hallazgos y guía de uso) y pantalla 04 (acciones priorizadas con su dato de respaldo y cómo medirlas). Ambas se recalculan con los filtros | `paginas/resumen.py`, `paginas/recomendaciones.py`, `src/resumen.py` |
 
-## Entregable 4 · Recuperación documental (2 de diciembre de 2026)
+## Entregable 4 · Sostenible y medible
 
-- [Ficha de recuperación, métricas de CI y evidencia de los binarios](docs/entregable-4.md).
+- [Ficha del entregable 4: métricas, design thinking, análisis de prompts y guía para calificar](docs/entregable-4.md).
 - [Investigación de métricas](investigacion/metricas.md) y [registro B4](prompts/B4.md).
 - [Registro B1 recuperado](prompts/B1.md), [objetivo de negocio](negocio.md), [fichas por gráfica](graficas.md) y [matriz de acceso](acceso.md).
 
-Integración documental del 2 de diciembre, posterior al corte original del 30 de noviembre. El equipo informó de una prórroga para completar el trabajo. Consulta la [portada de la documentación](docs/index.md). La [URL prevista de GitHub Pages](https://a01666361-beep.github.io/proyecto-churn/) seguía pendiente de activación el 2 de diciembre de 2026.
+Documentación viva publicada: https://a01666361-beep.github.io/proyecto-churn/ ([fuente de la portada](docs/index.md)).
 
 ## Documentos del entregable
 
